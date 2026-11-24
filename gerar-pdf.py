@@ -188,12 +188,8 @@ def ligar_videos(bloco, faltando, slide=None):
         # volta, que para quem lê um pitch vale mais que um .mp4 solto. O Drive
         # continua sendo o destino de quem quer o master.
         faltando.append(caminho)
-        if slide and DECK_ONLINE:
-            # Na versão sem intro a numeração das telas é a do deck recortado,
-            # então o link tem de ir para ele — senão cai 4 telas adiante.
-            pagina = 'sem-intro.html' if SEM_INTRO else ''
-            return tag + ancora('%s%s#slide-%02d' % (DECK_ONLINE, pagina, slide))
-        return tag
+        href = link_deck(slide)
+        return tag + ancora(href) if href else tag
 
     def por_youtube(m):
         tag, vid = m.group(1), m.group(2)
@@ -204,12 +200,21 @@ def ligar_videos(bloco, faltando, slide=None):
     return bloco
 
 
+def link_deck(slide):
+    """A tela do deck no ar. Na versão sem intro a numeração é a do deck
+    recortado, então o link vai para ele — senão cai 4 telas adiante."""
+    if not (slide and DECK_ONLINE):
+        return ''
+    pagina = 'sem-intro.html' if SEM_INTRO else ''
+    return '%s%s#slide-%02d' % (DECK_ONLINE, pagina, slide)
+
+
 def ancora(href):
     return ('<a class="pdf-lk" href="%s" target="_blank" rel="noopener" '
             'aria-label="Assistir ao vídeo"></a>' % href)
 
 
-def showreel(bloco):
+def showreel(bloco, slide=None):
     """O slide 14 é um <video> de tela cheia com pôster. Vídeo não imprime:
     entra o pôster como imagem, com a mesma classe (a regra de CSS é inset:0 +
     object-fit:cover, que serve igual para img), e a página toda vira link."""
@@ -221,8 +226,13 @@ def showreel(bloco):
         return bloco
     fid = DRIVE.get('assets/video/showreel-wtag2.mp4')
     novo = '<img class="s14__video" src="%s" alt="Showreel WT.AG">' % m.group(1)
-    if fid:
-        novo += ancora(link_drive(fid))
+    # Sem id no Drive o link vai para a tela do showreel no deck no ar. Antes
+    # ficava SEM link nenhum, com a legenda dizendo "clique para assistir".
+    href = link_drive(fid) if fid else link_deck(slide)
+    if href:
+        novo += ancora(href)
+    else:
+        print('  ! s14: showreel sem link')
     bloco = bloco[:m.start()] + novo + bloco[m.end():]
     return bloco.replace(
         'clique para reproduzir &nbsp;·&nbsp; F para tela cheia',
@@ -335,7 +345,7 @@ def gerar(idioma, so_html=False):
         if 'reperc__fita' in b:
             b = deduplicar_fitas(b, avisos)
         if 's14__video' in b:
-            b = showreel(b)
+            b = showreel(b, n_deck)
         if 'capa__nav' in b:
             b = caixa_da_capa(b)
         b = b.replace('Clique para abrir o vídeo', 'Abrir o vídeo')
