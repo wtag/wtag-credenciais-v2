@@ -4,6 +4,8 @@ Gera o deck em PDF a partir do index.html.
 
     python3 gerar-pdf.py            # index_pdf.html + o PDF
     python3 gerar-pdf.py --so-html  # só o index_pdf.html (para conferir no navegador)
+    python3 gerar-pdf.py --sem-intro pt   # versão sem o ato de abertura
+                                          # institucional (o do link sem-intro.html)
 
 Por que um gerador, como o gerar-review.py: o index.html é a única fonte de
 verdade. Uma cópia mantida à mão divergiria na primeira rodada de ajustes, e o
@@ -49,12 +51,20 @@ import sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 ORIGEM = os.path.join(AQUI, 'index.html')
+# --sem-intro: a mesma versão do link sem-intro.html — tira o ato "we" (slides
+# 02 a 06 do deck). O nome do arquivo diz "Sem-Intro", e não o nome do ato,
+# pela mesma razão do link: quem recebe o PDF vê o nome do arquivo.
+SEM_INTRO = '--sem-intro' in sys.argv
+ATOS_FORA = ('we',) if SEM_INTRO else ()
+SUFIXO = '_Sem-Intro' if SEM_INTRO else ''
+
+
 def destino(idioma):
-    return os.path.join(AQUI, 'index_pdf_%s.html' % idioma)
+    return os.path.join(AQUI, 'index_pdf_%s%s.html' % (idioma, SUFIXO.lower()))
 
 
 def caminho_pdf(idioma):
-    return os.path.join(AQUI, 'WT.AG_Credenciais_v2_%s.pdf' % idioma.upper())
+    return os.path.join(AQUI, 'WT.AG_Credenciais_v2_%s%s.pdf' % (idioma.upper(), SUFIXO))
 
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 
@@ -77,9 +87,9 @@ DECK_ONLINE = 'https://wtag.github.io/wtag-credenciais-v2/'
 # cópias comprimidas, mas o link manda para o master, que é o que alguém quer
 # ver em tela cheia. IDs colhidos pela integração do Drive.
 #
-# ATENÇÃO à permissão: estes arquivos estão compartilhados com o domínio wt.ag.
-# Para o PDF sair da agência, a pasta precisa ir para "qualquer pessoa com o
-# link · leitor" no Drive — a API de integração não muda esse ajuste.
+# Permissão conferida em 24.11.2026: os cinco estão como "qualquer pessoa com
+# o link · leitor", então o PDF funciona fora da agência. Arquivo novo que
+# entrar aqui precisa do mesmo ajuste no Drive.
 DRIVE = {
     # O showreel trocou pelo vertical de 2026 em 14.10. O id abaixo e do
     # arquivo ANTIGO e foi removido de proposito: manter a chave apontando
@@ -179,7 +189,10 @@ def ligar_videos(bloco, faltando, slide=None):
         # continua sendo o destino de quem quer o master.
         faltando.append(caminho)
         if slide and DECK_ONLINE:
-            return tag + ancora('%s#slide-%02d' % (DECK_ONLINE, slide))
+            # Na versão sem intro a numeração das telas é a do deck recortado,
+            # então o link tem de ir para ele — senão cai 4 telas adiante.
+            pagina = 'sem-intro.html' if SEM_INTRO else ''
+            return tag + ancora('%s%s#slide-%02d' % (DECK_ONLINE, pagina, slide))
         return tag
 
     def por_youtube(m):
@@ -302,6 +315,9 @@ def gerar(idioma, so_html=False):
     for s in secoes:
         abrir = re.match(r'<section\b[^>]*>', s).group(0)
         if 'data-oculto' in abrir:
+            continue
+        ato = (re.search(r'data-ato="([^"]*)"', abrir) or [0, ''])[1]
+        if ato in ATOS_FORA:
             continue
         n_deck += 1
         if SEM_CAPA and 'slide capa' in abrir:
