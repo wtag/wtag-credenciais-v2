@@ -1437,6 +1437,12 @@ a.reperc__it:hover .reperc__ph{border-color:var(--acento,var(--laranja-wt));
    sobra e comem ~7% de cada lado do pôster. Num quadro com texto perto da
    borda (Odontoprev 39 Anos, "Histórias eternizadas") isso corta as letras.
    Aqui o pôster aparece inteiro e parado; o hover de realce continua. */
+/* Vídeo em 16:9 exato (Odontoprev 39 Anos): o quadro do videocase tem texto e
+   rostos encostados nas bordas, então o cartão não pode cortar nem dar zoom.
+   980×551 é 16:9; a pilha de miniaturas fica com o resto dos 870. */
+.case.case--video-169 .case__video{height:551px}
+.case--video-169 .case__video > .px{transform:none}
+.case--video-169 .case__video > .px > img{animation:none;transform:none}
 @keyframes derivaMidia{
   0%  {transform:scale(1.10) translate3d(-1.8%,-.7%,0)}
   100%{transform:scale(1.10) translate3d(1.8%,.8%,0)}}
