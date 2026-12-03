@@ -1443,6 +1443,14 @@ a.reperc__it:hover .reperc__ph{border-color:var(--acento,var(--laranja-wt));
 .case.case--video-169 .case__video{height:551px}
 .case--video-169 .case__video > .px{transform:none}
 .case--video-169 .case__video > .px > img{animation:none;transform:none}
+/* Pilha de QUATRO sob o vídeo 16:9 (Lojinha do Fiuk): dois reels e duas fotos
+   numa fileira só. Cada cartão fica em ~228×297, em retrato, que é o formato
+   das peças. A entrada em recorte das regras base só cobre três filhos. */
+.case--stack4 .case__stack > [data-enter="expande"]:nth-child(1){clip-path:inset(6% 62% 74% 6% round 28px)}
+.case--stack4 .case__stack > [data-enter="expande"]:nth-child(2){clip-path:inset(6% 44% 74% 24% round 28px)}
+.case--stack4 .case__stack > [data-enter="expande"]:nth-child(3){clip-path:inset(6% 24% 74% 44% round 28px)}
+.case--stack4 .case__stack > [data-enter="expande"]:nth-child(4){clip-path:inset(6% 6% 74% 62% round 28px)}
+.case--stack4.is-played .case__stack > [data-enter="expande"]{clip-path:inset(0 0 0 0 round 28px)}
 @keyframes derivaMidia{
   0%  {transform:scale(1.10) translate3d(-1.8%,-.7%,0)}
   100%{transform:scale(1.10) translate3d(1.8%,.8%,0)}}
