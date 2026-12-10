@@ -102,7 +102,7 @@ SECUNDARIOS="case-barrashoppingsul-v1 case-barrashoppingsul-v2 case-barrashoppin
 # 720×1280 e 1080 devolve 608×1080 — 1,5× e 2,7× o tamanho de tela, que é
 # margem de sobra. Deixar no 1920 padrão gravaria 1080×1920, quatro vezes mais
 # pixels do que o cartão usa, por nenhum ganho visível.
-VERT_HERO="case-bridgestone-pneu-novo"
+VERT_HERO="case-bridgestone-pneu-novo case-vem-ganhar-comigo"
 VERT_GRADE="case-bridgestone-pneu-novo-v1 case-bridgestone-pneu-novo-v2 case-bridgestone-pneu-novo-v3 case-bridgestone-pneu-novo-v4"
 FALHAS=0
 

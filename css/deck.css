@@ -141,6 +141,11 @@ html,body{background:var(--letterbox,#000)}
 .marca--sm{font-size:13px;letter-spacing:.06em;font-weight:500}
 .marca-logo{position:absolute;right:39.3px;bottom:41.7px;width:104.9px;height:26.9px}
 .marca-logo img{width:100%;height:100%;object-fit:contain}
+/* 09.12 · logo do Grupo WE no canto inferior esquerdo de todas as telas, espelho do logo WT.AG (cor segue o fundo) */
+.marca-logo--grupo{right:auto;left:39.3px;bottom:31.2px;width:108.1px;height:48px}
+.marca-logo--grupo img{object-position:left center}
+/* nada no canto do logo do Grupo WE: os rótulos de canto inferior esquerdo saem */
+.slide:has(.marca-logo--grupo) .marca--bl{display:none}
 .sobre-escuro .marca{color:var(--creme-72)}
 .sobre-claro .marca{color:var(--preto-70)}
 .sobre-laranja .marca{color:var(--preto-wt)}
@@ -558,7 +563,7 @@ html,body{background:var(--letterbox,#000)}
    altura: a marca termina por volta dos 590 e o botao passa a ocupar de
    668 a 800, livre. So no .s14; nos cases o play continua centrado. */
 .s14 .play-btn{top:68%}
-.s14__legenda{position:absolute;left:35.4px;bottom:35.8px;font-family:var(--font-sans);font-weight:500;
+.s14__legenda{position:absolute;left:176px;bottom:35.8px;font-family:var(--font-sans);font-weight:500;
   font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--creme-55);z-index:7}
 
 /* ── índice de cases no divisor ───────────────────────────────────────────
@@ -1363,6 +1368,25 @@ a.reperc__it:hover .reperc__ph{border-color:var(--acento,var(--laranja-wt));
 .case--vert1 .case__faixa{position:absolute;left:0;top:662px;width:980px;height:208px;
   display:flex;gap:22px}
 .case--vert1 .case__faixa > .case__img{flex:1;min-width:0;height:208px;border-radius:24px}
+/* variante sem a faixa de baixo (Vem Ganhar Comigo): o filme 9:16 ocupa a
+   altura cheia (489,4x870) e a coluna ao lado leva o KV 16:9 em cima e a foto
+   da dupla, em retrato, embaixo. */
+.case--vert1.case--vert1-alto .case__video{width:489.4px;height:870px}
+.case--vert1.case--vert1-alto .case__stack{left:511.4px;width:468.6px;height:870px}
+.case--vert1.case--vert1-alto .case__stack > .case__img{width:468.6px}
+.case--vert1.case--vert1-alto .case__stack > .case__img:nth-child(1){height:263.6px}
+.case--vert1.case--vert1-alto .case__stack > .case__img:nth-child(2){height:584.4px}
+.case--vert1-alto .case__kpis--vert .case__kpi b{font-size:38px}
+/* coluna de texto longo (Vem Ganhar Comigo): texto integral, sem corte em 4
+   linhas; o selo encolhe para a coluna subir e não encostar no logo. */
+#s-vem-ganhar .case__selo{height:170px}
+.case__col--longo{top:405px;gap:16px}
+.case__col--longo .case__blk{gap:6px}
+.case__col--longo .case__blk h3{font-size:19px}
+.case__col--longo .case__blk p{font-size:12.5px;line-height:1.45;-webkit-line-clamp:unset;display:block;text-wrap:pretty}
+.case__col--longo .case__blk p + p{margin-top:6px}
+.case__kpis-nota{position:absolute;right:72px;top:92px;z-index:5;font-family:var(--font-sans);font-weight:500;
+  font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(247,249,234,.62);white-space:nowrap}
 
 .case--vert3 .case__media{left:656px;width:1192px;flex-direction:row;gap:24px;
   align-items:center;justify-content:flex-start}
